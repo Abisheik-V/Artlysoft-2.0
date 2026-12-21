@@ -1,0 +1,1 @@
+var e=`/Artlysoft-2.0/assets/office%20image%202-Cxs-ZKVW.jpg`;export{e as t};
