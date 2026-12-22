@@ -180,21 +180,36 @@ const ADVANTAGE_CARDS = [
 
 const GLOBAL_COPY = {
   eyebrow: "CONNECTING ACROSS BORDERS",
-  heading: "Global Vision. Collaborative Growth.",
+  heading: "India Vision. Collaborative Growth.",
   description:
-    "Innovation knows no geographical boundaries. Artlysoft welcomes partnerships with businesses across the world, creating opportunities for cross-border collaboration, technology exchange and sustainable business expansion.",
+    "Innovation thrives across every region. Artlysoft welcomes partnerships with businesses across India, creating opportunities for regional collaboration, technology exchange and sustainable business expansion.",
 };
 
 const GLOBAL_PARTNER_ROUTES = [
-  { id: "blr-sin", targetId: "sin", region: "SIN · Singapore", city: "Singapore", location: [1.3521, 103.8198] },
-  { id: "blr-dxb", targetId: "dxb", region: "DXB · Dubai", city: "Dubai", location: [25.2048, 55.2708] },
-  { id: "blr-hnd", targetId: "hnd", region: "TYO · Tokyo", city: "Tokyo", location: [35.6762, 139.6503] },
-  { id: "blr-syd", targetId: "syd", region: "SYD · Sydney", city: "Sydney", location: [-33.8688, 151.2093] },
-  { id: "blr-lon", targetId: "lon", region: "LON · London", city: "London", location: [51.5072, -0.1276] },
-  { id: "blr-fra", targetId: "fra", region: "FRA · Frankfurt", city: "Frankfurt", location: [50.1109, 8.6821] },
-  { id: "blr-nyc", targetId: "nyc", region: "NYC · New York", city: "New York", location: [40.7128, -74.006] },
-  { id: "blr-sfo", targetId: "sfo", region: "SFO · San Francisco", city: "San Francisco", location: [37.7749, -122.4194] },
-  { id: "blr-gru", targetId: "gru", region: "GRU · Sao Paulo", city: "Sao Paulo", location: [-23.5505, -46.6333] },
+  {
+    id: "blr-maa",
+    targetId: "maa",
+    region: "MAA · Chennai",
+    city: "Chennai",
+    location: [13.0827, 80.2707],
+    translate: "14% -4px",
+  },
+  {
+    id: "blr-vga",
+    targetId: "vga",
+    region: "VGA · Vijayawada",
+    city: "Vijayawada",
+    location: [16.5062, 80.648],
+    translate: "12% -22px",
+  },
+  {
+    id: "blr-kgi",
+    targetId: "kgi",
+    region: "KGI · Krishnagiri",
+    city: "Krishnagiri",
+    location: [12.5186, 78.2137],
+    translate: "-92% 24px",
+  },
 ];
 
 const PROCESS_COPY = {
@@ -781,7 +796,7 @@ export default function Partnerships() {
 
               <div
                 className="artly-pglob-route-pills"
-                aria-label="Global partnership routes from Bengaluru"
+                aria-label="India partnership routes from Bengaluru"
               >
                 {GLOBAL_PARTNER_ROUTES.map((route, idx) => {
                   const isArrived = idx < routeStatus.arrivedCount;

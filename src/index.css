@@ -23,9 +23,16 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   width: 100%;
+  max-width: 100%;
   overflow-x: clip;
   background-color: var(--bg);
   color: var(--text);

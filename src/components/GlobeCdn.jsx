@@ -6,79 +6,41 @@ const BANGALORE_ORIGIN = {
   location: [12.9716, 77.5946],
   region: "BLR · Bengaluru HQ",
   city: "Bengaluru",
+  translate: "-108% -10px",
 };
 
 const DEFAULT_PARTNER_ROUTES = [
   {
-    id: "blr-sin",
-    targetId: "sin",
-    region: "SIN · Singapore",
-    city: "Singapore",
-    location: [1.3521, 103.8198],
+    id: "blr-maa",
+    targetId: "maa",
+    region: "MAA · Chennai",
+    city: "Chennai",
+    location: [13.0827, 80.2707],
+    translate: "14% -4px",
   },
   {
-    id: "blr-dxb",
-    targetId: "dxb",
-    region: "DXB · Dubai",
-    city: "Dubai",
-    location: [25.2048, 55.2708],
+    id: "blr-vga",
+    targetId: "vga",
+    region: "VGA · Vijayawada",
+    city: "Vijayawada",
+    location: [16.5062, 80.648],
+    translate: "12% -22px",
   },
   {
-    id: "blr-hnd",
-    targetId: "hnd",
-    region: "TYO · Tokyo",
-    city: "Tokyo",
-    location: [35.6762, 139.6503],
-  },
-  {
-    id: "blr-syd",
-    targetId: "syd",
-    region: "SYD · Sydney",
-    city: "Sydney",
-    location: [-33.8688, 151.2093],
-  },
-  {
-    id: "blr-lon",
-    targetId: "lon",
-    region: "LON · London",
-    city: "London",
-    location: [51.5072, -0.1276],
-  },
-  {
-    id: "blr-fra",
-    targetId: "fra",
-    region: "FRA · Frankfurt",
-    city: "Frankfurt",
-    location: [50.1109, 8.6821],
-  },
-  {
-    id: "blr-nyc",
-    targetId: "nyc",
-    region: "NYC · New York",
-    city: "New York",
-    location: [40.7128, -74.006],
-  },
-  {
-    id: "blr-sfo",
-    targetId: "sfo",
-    region: "SFO · San Francisco",
-    city: "San Francisco",
-    location: [37.7749, -122.4194],
-  },
-  {
-    id: "blr-gru",
-    targetId: "gru",
-    region: "GRU · Sao Paulo",
-    city: "Sao Paulo",
-    location: [-23.5505, -46.6333],
+    id: "blr-kgi",
+    targetId: "kgi",
+    region: "KGI · Krishnagiri",
+    city: "Krishnagiri",
+    location: [12.5186, 78.2137],
+    translate: "-92% 24px",
   },
 ];
 
-const INITIAL_PHI = (3 * Math.PI) / 2 - (BANGALORE_ORIGIN.location[1] * Math.PI) / 180;
+const INITIAL_PHI = (3 * Math.PI) / 2 - (79.0 * Math.PI) / 180;
 const BASE_THETA = 0.24;
-const STAGGER_SEC = 0.95;
-const TRAVEL_SEC = 1.15;
-const HOLD_SEC = 4.5;
+const STAGGER_SEC = 1.15;
+const TRAVEL_SEC = 1.1;
+const HOLD_SEC = 3.2;
 
 function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
@@ -256,21 +218,23 @@ export function GlobeCdn({
           markers: initial.markerList,
           arcs: initial.arcList,
           arcColor: [0.043, 0.302, 0.635],
-          arcWidth: 0.55,
-          arcHeight: 0.28,
+          arcWidth: 0.72,
+          arcHeight: 0.14,
           opacity: 0.82,
         });
       } catch {
         return;
       }
 
+      let swayPhase = 0;
       const animate = (now) => {
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
 
         if (!prefersReduced && visible && !document.hidden) {
           if (!isPausedRef.current) {
-            phi += speed;
+            swayPhase += speed * 110 * dt;
+            phi = INITIAL_PHI + Math.sin(swayPhase) * 0.36;
           }
           elapsedSec = (elapsedSec + dt) % totalCycleSec;
         }
@@ -342,12 +306,14 @@ export function GlobeCdn({
     {
       id: origin.id,
       region: origin.region,
+      translate: origin.translate,
       isOrigin: true,
       arrived: true,
     },
     ...routes.map((route, idx) => ({
       id: route.targetId,
       region: route.region,
+      translate: route.translate,
       isOrigin: false,
       arrived: idx < arrivedCount,
       active: idx === activeRouteIndex,
@@ -360,7 +326,7 @@ export function GlobeCdn({
         ref={canvasRef}
         onPointerDown={handlePointerDown}
         className="artly-gcdn-canvas"
-        aria-label="Interactive global partnership network globe originating from Bengaluru"
+        aria-label="Interactive India partnership network globe originating from Bengaluru"
       />
 
       {allMarkers.map((m) => (
@@ -371,6 +337,7 @@ export function GlobeCdn({
           }`}
           style={{
             positionAnchor: `--cobe-${m.id}`,
+            translate: m.translate || "-50% 0",
             opacity: m.arrived
               ? `var(--cobe-visible-${m.id}, 0)`
               : 0,
@@ -394,14 +361,14 @@ export function GlobeCdn({
       ))}
 
       {routes.map((route, idx) => {
-        const isArrived = idx < arrivedCount;
+        const isCurrent = idx === activeRouteIndex && idx < arrivedCount;
         return (
           <div
             key={route.id}
-            className={`artly-gcdn-arc-tag ${isArrived ? "is-arrived" : ""}`}
+            className={`artly-gcdn-arc-tag ${isCurrent ? "is-arrived" : ""}`}
             style={{
               positionAnchor: `--cobe-arc-${route.id}`,
-              opacity: isArrived
+              opacity: isCurrent
                 ? `var(--cobe-visible-arc-${route.id}, 0)`
                 : 0,
               filter: `blur(calc((1 - var(--cobe-visible-arc-${route.id}, 0)) * 8px))`,

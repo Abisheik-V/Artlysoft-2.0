@@ -579,7 +579,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
+    width: 100%;
     height: 100lvh;
     z-index: 0;
     pointer-events: none;
@@ -640,7 +640,7 @@
 
 .artly-footer-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
 }
 
@@ -9390,13 +9390,13 @@
 /* 1. Split Curved Wave Hero */
 .artly-ch-hero-wrap {
     width: 100%;
-    padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 4.5vw, 5%) 1.5rem;
+    padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 4.5vw, 5%) 1.5rem;
 }
 
 .artly-ch-hero-card {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     border-radius: 1.75rem;
     overflow: hidden;
     background: linear-gradient(135deg, #072652 0%, #0b4da2 56%, #0284c7 100%);
@@ -9638,6 +9638,7 @@
 
 .artly-cop-search-field {
     position: relative;
+    min-width: 0;
     flex: 1 1 auto;
     display: flex;
     align-items: center;
@@ -9711,7 +9712,7 @@
 
 .artly-cop-board {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
     align-items: start;
 }
@@ -9971,7 +9972,7 @@
 
 .artly-cwhy-card {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
     padding: clamp(1.85rem, 3.8vw, 3rem) clamp(1.75rem, 4vw, 3.25rem);
     border-radius: 1.65rem;
@@ -10098,7 +10099,7 @@
 
 .artly-ccult-inner {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
     align-items: center;
 }
@@ -10148,7 +10149,7 @@
 
 .artly-ccult-collage {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
 }
 
@@ -10241,7 +10242,7 @@
 
 .artly-capply-shell {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
     padding: clamp(1.75rem, 4vw, 3.25rem);
     border-radius: 1.65rem;
@@ -10262,6 +10263,7 @@
 }
 
 .artly-capply-info {
+    min-width: 0;
     text-align: left;
 }
 
@@ -10381,12 +10383,13 @@
 }
 
 .artly-capply-form {
+    min-width: 0;
     text-align: left;
 }
 
 .artly-capply-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 }
 
@@ -10401,6 +10404,7 @@
 }
 
 .artly-capply-field {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
@@ -10416,6 +10420,8 @@
 .artly-capply-field select,
 .artly-capply-field textarea {
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding: 0.72rem 0.9rem;
     border-radius: 0.75rem;
     border: 1px solid #cbd5e1;
@@ -10600,4 +10606,635 @@
 .artly-cnext-btn:hover {
     transform: translateY(-2px);
     background: #f0f9ff;
+}
+
+
+/* ==========================================================================
+   Enquiry Page (.artly-enq-*)
+   ========================================================================== */
+.artly-enq-main {
+    width: 100%;
+    position: relative;
+}
+
+.artly-enq-hero {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: clamp(1.5rem, 4.5vw, 4rem) clamp(1rem, 4.5vw, 5%) clamp(2.25rem, 5vw, 4.25rem);
+}
+
+.artly-enq-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(11, 77, 162, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 77, 162, 0.055) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+}
+
+.artly-enq-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .artly-enq-container {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: clamp(2.25rem, 4.5vw, 4.5rem);
+        align-items: start;
+    }
+}
+
+.artly-enq-left {
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    padding-top: 0.4rem;
+}
+
+.artly-enq-eyebrow-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-enq-eyebrow-crumb {
+    color: #64748b;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.artly-main-content .artly-enq-title {
+    margin: 0;
+    font-size: clamp(1.9rem, 7.2vw, 3.85rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.036em;
+    color: #09090b;
+    overflow-wrap: break-word;
+}
+
+.artly-enq-title-accent {
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-enq-subtitle {
+    margin: 1.15rem 0 0;
+    max-width: 34rem;
+    font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.08rem);
+    line-height: 1.65;
+    color: #475569;
+}
+
+.artly-enq-cta-row {
+    margin-top: 1.65rem;
+}
+
+.artly-enq-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 48px;
+    padding: 0 1.65rem;
+    border-radius: 9999px;
+    border: none;
+    background: linear-gradient(135deg, #0b4da2, #0284c7);
+    color: #ffffff;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 14px 28px -12px rgba(11, 77, 162, 0.52);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artly-enq-hero-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 18px 34px -12px rgba(11, 77, 162, 0.6);
+}
+
+/* Left Column Contact Channels */
+.artly-enq-direct-block {
+    margin-top: 2.35rem;
+    max-width: 34rem;
+}
+
+.artly-enq-direct-head {
+    margin-bottom: 1.1rem;
+}
+
+.artly-main-content .artly-enq-direct-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #09090b;
+}
+
+.artly-enq-direct-desc {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #475569;
+}
+
+.artly-enq-channel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.artly-enq-channel-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 0.95rem;
+    border: 1px solid rgba(11, 77, 162, 0.14);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 10px 26px -20px rgba(15, 23, 42, 0.25);
+    transition: transform 0.2s ease, border-color 0.2s ease,
+        background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artly-enq-channel-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(11, 77, 162, 0.35);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 34px -22px rgba(11, 77, 162, 0.28);
+}
+
+.artly-enq-channel-left {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-width: 0;
+}
+
+.artly-enq-channel-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(11, 77, 162, 0.18);
+    background: rgba(239, 246, 255, 0.85);
+    color: var(--artly-primary, #0b4da2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.artly-enq-channel-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.artly-enq-channel-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #64748b;
+    line-height: 1.3;
+}
+
+.artly-enq-channel-value {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #09090b;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.artly-enq-channel-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.92);
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.artly-enq-channel-card:hover .artly-enq-channel-arrow {
+    background: var(--artly-primary, #0b4da2);
+    border-color: var(--artly-primary, #0b4da2);
+    color: #ffffff;
+}
+
+.artly-enq-social-row {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.1rem;
+}
+
+.artly-enq-social-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.artly-enq-social-links {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.artly-enq-social-tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(11, 77, 162, 0.14);
+    background: rgba(255, 255, 255, 0.78);
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.artly-enq-social-tile svg {
+    width: 16px;
+    height: 16px;
+}
+
+.artly-enq-social-tile:hover {
+    transform: translateY(-2px);
+    background: var(--artly-primary, #0b4da2);
+    border-color: var(--artly-primary, #0b4da2);
+    color: #ffffff;
+}
+
+/* Right Column: Double-Bezel Frosted Form Card */
+.artly-enq-bezel {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.5rem;
+    border-radius: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.65),
+            rgba(224, 242, 254, 0.45));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 30px 64px -24px rgba(11, 77, 162, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    scroll-margin-top: 84px;
+}
+
+@media (min-width: 640px) {
+    .artly-enq-bezel {
+        padding: 1rem;
+        border-radius: 1.65rem;
+    }
+}
+
+.artly-enq-form-card {
+    min-width: 0;
+    max-width: 100%;
+    padding: clamp(1.2rem, 3.2vw, 2.35rem);
+    border-radius: 1.05rem;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.16);
+    text-align: left;
+}
+
+@media (min-width: 640px) {
+    .artly-enq-form-card {
+        border-radius: 1.25rem;
+    }
+}
+
+.artly-enq-form-head {
+    margin-bottom: 1.4rem;
+}
+
+.artly-main-content .artly-enq-form-title {
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #09090b;
+}
+
+.artly-enq-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .artly-enq-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .artly-enq-field-full {
+        grid-column: 1 / -1;
+    }
+}
+
+.artly-enq-field {
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.artly-enq-field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.artly-enq-field input,
+.artly-enq-field select,
+.artly-enq-field textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.72rem 0.9rem;
+    border-radius: 0.7rem;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #09090b;
+    font-size: 0.91rem;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.artly-enq-field input::placeholder,
+.artly-enq-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+.artly-enq-field input:focus,
+.artly-enq-field select:focus,
+.artly-enq-field textarea:focus {
+    background: #ffffff;
+    border-color: var(--artly-primary, #0b4da2);
+    box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.12);
+}
+
+.artly-enq-upload-box {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.7rem;
+    border: 1px dashed rgba(11, 77, 162, 0.28);
+    background: #f8fafc;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.artly-enq-upload-box:hover {
+    border-color: var(--artly-primary, #0b4da2);
+    background: rgba(239, 246, 255, 0.55);
+}
+
+.artly-enq-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.artly-enq-file-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 1 1 0%;
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+}
+
+.artly-enq-file-trigger span {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+    .artly-enq-file-trigger span {
+        white-space: normal;
+        word-break: break-word;
+    }
+
+    .artly-enq-hero-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.artly-enq-file-trigger svg {
+    color: var(--artly-primary, #0b4da2);
+    flex-shrink: 0;
+}
+
+.artly-enq-file-clear {
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    border: none;
+    background: rgba(15, 23, 42, 0.08);
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.artly-enq-submit-btn {
+    margin-top: 1.35rem;
+    width: 100%;
+    height: 50px;
+    border-radius: 0.85rem;
+    border: none;
+    background: linear-gradient(135deg, #0b4da2, #0284c7);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    box-shadow: 0 14px 28px -12px rgba(11, 77, 162, 0.55);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artly-enq-submit-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 18px 32px -12px rgba(11, 77, 162, 0.62);
+}
+
+.artly-enq-privacy-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #64748b;
+    text-align: center;
+}
+
+.artly-enq-confirmation {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.85rem;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.artly-enq-confirmation-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.artly-enq-confirmation p {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+/* 2. Google Maps Location Card */
+.artly-enq-map-section {
+    width: 100%;
+    padding: 0.5rem clamp(1rem, 4.5vw, 5%) clamp(3rem, 6vw, 5rem);
+    scroll-margin-top: 84px;
+}
+
+.artly-enq-map-card {
+    padding: clamp(1.1rem, 3vw, 2rem);
+    border-radius: 1.35rem;
+    border: 1px solid rgba(11, 77, 162, 0.16);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 22px 50px -28px rgba(11, 77, 162, 0.24);
+}
+
+.artly-enq-map-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.35rem;
+    text-align: left;
+}
+
+@media (min-width: 900px) {
+    .artly-enq-map-header {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}
+
+.artly-enq-map-eyebrow {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-main-content .artly-enq-map-title {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #09090b;
+}
+
+.artly-enq-map-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.artly-enq-map-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(11, 77, 162, 0.18);
+    background: rgba(239, 246, 255, 0.85);
+    color: var(--artly-primary, #0b4da2);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.artly-enq-map-pill:hover {
+    background: var(--artly-primary, #0b4da2);
+    color: #ffffff;
+}
+
+.artly-enq-map-frame-wrap {
+    position: relative;
+    width: 100%;
+    height: clamp(280px, 46vw, 450px);
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    background: #f1f5f9;
+}
+
+.artly-enq-map-iframe {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
