@@ -4168,7 +4168,7 @@
 
 .artly-web-stack-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     align-items: start;
 }
@@ -4185,6 +4185,11 @@
         padding-top: 1rem;
         padding-bottom: 2rem;
     }
+}
+
+.artly-web-stack-sticky,
+.artly-web-stack-scroll {
+    min-width: 0;
 }
 
 .artly-main-content .artly-web-stack-title {
@@ -4216,16 +4221,25 @@
 .artly-web-stack-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.55rem;
-    padding: 0.85rem 1.5rem;
+    max-width: 100%;
+    padding: 0.85rem 1.4rem;
     border-radius: 999px;
     background: var(--artly-primary);
     color: #ffffff;
-    font-size: 0.9375rem;
+    font-size: 0.92rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
     text-decoration: none;
+    white-space: normal;
     box-shadow: 0 10px 24px -8px rgba(11, 77, 162, 0.4);
     transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artly-web-stack-btn svg {
+    flex-shrink: 0;
 }
 
 .artly-web-stack-btn:hover {
@@ -7303,10 +7317,11 @@
 .artly-enterprise-main {
     width: 100%;
     position: relative;
+    overflow-x: clip;
 }
 
 .artly-ehero-section {
-    --artly-ehero-gutter: clamp(1.5rem, 4.5vw, 5%);
+    --artly-ehero-gutter: clamp(1rem, 4.5vw, 5%);
     --artly-whero-ink: #09090b;
     --artly-whero-grey: #475569;
     --artly-whero-line: rgba(11, 77, 162, 0.2);
@@ -7503,18 +7518,26 @@
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    height: 52px;
-    padding: 0 28px;
+    max-width: 100%;
+    min-height: 50px;
+    padding: 0.8rem 1.5rem;
     border-radius: 9999px;
     background: var(--artly-primary, #0b4da2);
     color: #ffffff;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
     text-decoration: none;
+    white-space: normal;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
         0 12px 28px -8px rgba(11, 77, 162, 0.45);
     transition: background-color 0.2s ease, transform 0.2s ease,
         box-shadow 0.2s ease;
+}
+
+.artly-ehero-btn-primary svg {
+    flex-shrink: 0;
 }
 
 .artly-ehero-btn-primary:hover {
@@ -7528,16 +7551,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 52px;
-    padding: 0 26px;
+    max-width: 100%;
+    min-height: 50px;
+    padding: 0.8rem 1.45rem;
     border-radius: 9999px;
     border: 1px solid rgba(11, 77, 162, 0.2);
     background: rgba(255, 255, 255, 0.72);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     color: #09090b;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
     cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92),
         0 8px 24px -10px rgba(15, 23, 42, 0.14);
@@ -8355,7 +8382,7 @@
 .artly-esol-section {
     position: relative;
     width: 100%;
-    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4.5vw, 5%);
+    padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4.5vw, 5%);
     background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -8403,7 +8430,13 @@
 
 .artly-hover-grid.artly-esol-hover-grid {
     padding: 2.25rem 0 0;
-    margin: 0 -0.5rem;
+    margin: 0;
+}
+
+@media (min-width: 640px) {
+    .artly-hover-grid.artly-esol-hover-grid {
+        margin: 0 -0.5rem;
+    }
 }
 
 .artly-esol-hover-grid .artly-hover-card-icon {
@@ -8429,7 +8462,7 @@
 .artly-eproc-section {
     position: relative;
     width: 100%;
-    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4.5vw, 5%);
+    padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4.5vw, 5%);
     background: transparent;
 }
 
@@ -8466,12 +8499,13 @@
 .artly-eclose-section {
     position: relative;
     width: 100%;
-    padding: 0 clamp(1.5rem, 4.5vw, 5%) clamp(3.5rem, 6vw, 5.5rem);
+    padding: 0 clamp(1rem, 4.5vw, 5%) clamp(3rem, 6vw, 5.5rem);
 }
 
 .artly-eclose-card {
     width: 100%;
-    padding: clamp(2rem, 4vw, 3.25rem) clamp(1.75rem, 4vw, 3.5rem);
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1.25rem, 4vw, 3.5rem);
     border-radius: 1.5rem;
     border: 1px solid rgba(11, 77, 162, 0.18);
     background: linear-gradient(135deg,
@@ -8483,34 +8517,37 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.9);
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: space-between;
-    gap: 1.75rem;
+    gap: 1.5rem;
 }
 
 @media (min-width: 960px) {
     .artly-eclose-card {
         flex-direction: row;
         align-items: center;
+        gap: 1.75rem;
     }
 }
 
 .artly-eclose-copy {
+    min-width: 0;
     max-width: 48rem;
 }
 
 .artly-main-content .artly-eclose-title {
     margin: 0 0 0.65rem;
-    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: -0.025em;
     color: #09090b;
+    overflow-wrap: break-word;
 }
 
 .artly-eclose-desc {
     margin: 0;
-    font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.0625rem);
+    font-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
     line-height: 1.65;
     color: #475569;
 }
@@ -8521,19 +8558,46 @@
     justify-content: center;
     gap: 0.55rem;
     flex-shrink: 0;
-    height: 52px;
-    padding: 0 28px;
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.8rem 1.25rem;
     border-radius: 9999px;
     background: var(--artly-primary, #0b4da2);
     color: #ffffff;
-    font-size: 0.95rem;
+    font-size: clamp(0.85rem, 2.8vw, 0.95rem);
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: normal;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
         0 12px 28px -8px rgba(11, 77, 162, 0.45);
     transition: background-color 0.2s ease, transform 0.2s ease,
         box-shadow 0.2s ease;
+}
+
+.artly-eclose-btn svg {
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    .artly-eclose-card {
+        align-items: flex-start;
+    }
+
+    .artly-eclose-btn {
+        width: auto;
+        min-height: 52px;
+        padding: 0.85rem 28px;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 960px) {
+    .artly-eclose-card {
+        align-items: center;
+    }
 }
 
 .artly-eclose-btn:hover {
@@ -8547,7 +8611,7 @@
 .artly-ewhy-section {
     position: relative;
     width: 100%;
-    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.5rem, 4.5vw, 5%);
+    padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4.5vw, 5%);
     background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -8862,6 +8926,7 @@
 }
 
 .artly-sshow-tenant-list {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
@@ -8935,6 +9000,7 @@
 }
 
 .artly-sshow-tenant-detail {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
@@ -11237,4 +11303,771 @@
     width: 100%;
     height: 100%;
     border: 0;
+}
+
+
+/* ==========================================================================
+   Business Contact Page (.artly-bc-*)
+   ========================================================================== */
+.artly-bc-main {
+    width: 100%;
+    position: relative;
+}
+
+.artly-bc-pill-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.9rem;
+    border-radius: 9999px;
+    background: rgba(11, 77, 162, 0.1);
+    border: 1px solid rgba(11, 77, 162, 0.18);
+    color: var(--artly-primary, #0b4da2);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.artly-main-content .artly-bc-h2 {
+    margin: 0.85rem 0 0;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #09090b;
+}
+
+/* 1. Hero + Minimal Conversation Intake */
+.artly-bc-hero {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: clamp(1.5rem, 4.5vw, 3.75rem) clamp(1rem, 4.5vw, 5%) clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.artly-bc-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(11, 77, 162, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 77, 162, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 50%, transparent 100%);
+}
+
+.artly-bc-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .artly-bc-container {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(2.25rem, 4.5vw, 4.25rem);
+        align-items: center;
+    }
+}
+
+.artly-bc-hero-left {
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+}
+
+.artly-bc-eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-main-content .artly-bc-hero-title {
+    margin: 0;
+    font-size: clamp(1.95rem, 7vw, 3.65rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.036em;
+    color: #09090b;
+    overflow-wrap: break-word;
+}
+
+.artly-bc-hero-accent {
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-bc-hero-copy {
+    margin-top: 1.25rem;
+    max-width: 38rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    font-size: clamp(0.96rem, 0.92rem + 0.2vw, 1.05rem);
+    line-height: 1.65;
+    color: #475569;
+}
+
+.artly-bc-hero-copy p {
+    margin: 0;
+}
+
+.artly-bc-hero-lead-close {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.artly-bc-trust-bar {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    max-width: 38rem;
+}
+
+@media (min-width: 640px) {
+    .artly-bc-trust-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.artly-bc-trust-item {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(11, 77, 162, 0.14);
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.artly-bc-trust-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(11, 77, 162, 0.1);
+    color: var(--artly-primary, #0b4da2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.artly-bc-trust-kicker {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.artly-bc-trust-value {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #09090b;
+}
+
+/* First-Screen Minimal Conversation Form */
+.artly-bc-bezel {
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.5rem;
+    border-radius: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.66),
+            rgba(224, 242, 254, 0.48));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 28px 60px -24px rgba(11, 77, 162, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    scroll-margin-top: 84px;
+}
+
+@media (min-width: 640px) {
+    .artly-bc-bezel {
+        padding: 0.95rem;
+        border-radius: 1.65rem;
+    }
+}
+
+.artly-bc-form-card {
+    min-width: 0;
+    max-width: 100%;
+    padding: clamp(1.25rem, 3.2vw, 2.25rem);
+    border-radius: 1.05rem;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.92);
+    box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.16);
+    text-align: left;
+}
+
+@media (min-width: 640px) {
+    .artly-bc-form-card {
+        border-radius: 1.25rem;
+    }
+}
+
+.artly-bc-form-head {
+    margin-bottom: 1.35rem;
+}
+
+.artly-bc-form-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-main-content .artly-bc-form-title {
+    margin: 0.35rem 0 0;
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #09090b;
+}
+
+.artly-bc-form-subtitle {
+    margin: 0.45rem 0 0;
+    font-size: 0.89rem;
+    line-height: 1.55;
+    color: #64748b;
+}
+
+.artly-bc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.artly-bc-field {
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.artly-bc-field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.artly-bc-field input,
+.artly-bc-field select,
+.artly-bc-field textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.72rem 0.9rem;
+    border-radius: 0.7rem;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #09090b;
+    font-size: 0.91rem;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.artly-bc-field input::placeholder,
+.artly-bc-field textarea::placeholder {
+    color: #94a3b8;
+}
+
+.artly-bc-field input:focus,
+.artly-bc-field select:focus,
+.artly-bc-field textarea:focus {
+    background: #ffffff;
+    border-color: var(--artly-primary, #0b4da2);
+    box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.12);
+}
+
+.artly-bc-submit-btn {
+    margin-top: 0.35rem;
+    width: 100%;
+    height: 48px;
+    border-radius: 0.85rem;
+    border: none;
+    background: linear-gradient(135deg, #0b4da2, #0284c7);
+    color: #ffffff;
+    font-size: 0.94rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    box-shadow: 0 14px 28px -12px rgba(11, 77, 162, 0.52);
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artly-bc-submit-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 18px 32px -12px rgba(11, 77, 162, 0.6);
+}
+
+.artly-bc-confirmation {
+    margin-top: 0.35rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 0.85rem;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+}
+
+.artly-bc-confirmation-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.artly-bc-confirmation p {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* 2. How Can We Work Together? */
+.artly-bc-work-section {
+    width: 100%;
+    padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1rem, 4.5vw, 5%);
+}
+
+.artly-bc-work-inner {
+    width: 100%;
+}
+
+.artly-bc-section-head {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.artly-bc-work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+@media (min-width: 680px) {
+    .artly-bc-work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .artly-bc-work-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .artly-bc-work-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .artly-bc-work-card:nth-child(-n + 3) {
+        grid-column: span 2;
+    }
+
+    .artly-bc-work-card:nth-child(n + 4) {
+        grid-column: span 3;
+    }
+}
+
+.artly-bc-work-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(11, 77, 162, 0.14);
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 34px -24px rgba(15, 23, 42, 0.22);
+    text-align: left;
+    transition: transform 0.22s ease, border-color 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+.artly-bc-work-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(11, 77, 162, 0.35);
+    box-shadow: 0 22px 44px -24px rgba(11, 77, 162, 0.25);
+}
+
+.artly-bc-work-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+}
+
+.artly-bc-work-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(11, 77, 162, 0.09);
+    border: 1px solid rgba(11, 77, 162, 0.16);
+    color: var(--artly-primary, #0b4da2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.artly-bc-work-card:hover .artly-bc-work-icon {
+    background: var(--artly-primary, #0b4da2);
+    color: #ffffff;
+}
+
+.artly-bc-work-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(11, 77, 162, 0.2);
+    background: rgba(239, 246, 255, 0.82);
+    color: var(--artly-primary, #0b4da2);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.artly-bc-work-select:hover {
+    background: var(--artly-primary, #0b4da2);
+    color: #ffffff;
+}
+
+.artly-main-content .artly-bc-work-title {
+    margin: 0 0 0.55rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: #09090b;
+}
+
+.artly-bc-work-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: #475569;
+}
+
+/* 3. Business Contact Details & Trust Expectations */
+.artly-bc-details-section {
+    width: 100%;
+    padding: 1rem clamp(1rem, 4.5vw, 5%) clamp(2.5rem, 5vw, 4rem);
+}
+
+.artly-bc-details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+    .artly-bc-details-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+}
+
+.artly-bc-details-card,
+.artly-bc-expectations-card {
+    min-width: 0;
+    padding: clamp(1.4rem, 3.2vw, 2.35rem);
+    border-radius: 1.45rem;
+    border: 1px solid rgba(11, 77, 162, 0.16);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 46px -28px rgba(11, 77, 162, 0.22);
+    text-align: left;
+}
+
+.artly-bc-expectations-card {
+    background: linear-gradient(145deg,
+            rgba(239, 246, 255, 0.88) 0%,
+            rgba(255, 255, 255, 0.92) 100%);
+}
+
+.artly-main-content .artly-bc-details-title {
+    margin: 0.85rem 0 1.25rem;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #09090b;
+}
+
+.artly-bc-contact-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.artly-bc-contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.95rem;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    background: #ffffff;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.artly-bc-contact-row:not(.is-static):hover {
+    transform: translateY(-2px);
+    border-color: rgba(11, 77, 162, 0.35);
+    box-shadow: 0 14px 28px -20px rgba(11, 77, 162, 0.3);
+}
+
+.artly-bc-contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(11, 77, 162, 0.09);
+    color: var(--artly-primary, #0b4da2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.artly-bc-contact-copy {
+    min-width: 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.artly-bc-contact-label {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.artly-bc-contact-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #09090b;
+    overflow-wrap: anywhere;
+}
+
+.artly-bc-contact-arrow {
+    color: #64748b;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.artly-bc-contact-row:hover .artly-bc-contact-arrow {
+    color: var(--artly-primary, #0b4da2);
+    transform: translate(1px, -1px);
+}
+
+.artly-main-content .artly-bc-expectations-title {
+    margin: 0.85rem 0 0.45rem;
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #09090b;
+}
+
+.artly-bc-expectations-lead {
+    margin: 0 0 1.35rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.artly-bc-exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.artly-bc-exp-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.95rem;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(11, 77, 162, 0.12);
+}
+
+.artly-bc-exp-item svg {
+    color: var(--artly-primary, #0b4da2);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.artly-bc-exp-item strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #09090b;
+}
+
+.artly-bc-exp-item p {
+    margin: 0.2rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #475569;
+}
+
+/* 4. Closing Banner */
+.artly-bc-close-section {
+    width: 100%;
+    padding: 0.5rem clamp(1rem, 4.5vw, 5%) clamp(3.5rem, 6vw, 5.25rem);
+}
+
+.artly-bc-close-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.85rem, 4vw, 3rem) clamp(1.5rem, 4.5vw, 3.25rem);
+    border-radius: 1.5rem;
+    background: linear-gradient(125deg, #072652 0%, #0b4da2 58%, #0284c7 100%);
+    box-shadow: 0 24px 50px -22px rgba(11, 77, 162, 0.52);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.75rem;
+}
+
+@media (min-width: 960px) {
+    .artly-bc-close-card {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.artly-bc-close-dots {
+    position: absolute;
+    right: 18%;
+    top: 0;
+    bottom: 0;
+    width: 130px;
+    opacity: 0.2;
+    pointer-events: none;
+    background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+}
+
+.artly-bc-close-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 44rem;
+    text-align: left;
+}
+
+.artly-main-content .artly-bc-close-title {
+    margin: 0;
+    font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+}
+
+.artly-bc-close-desc {
+    margin: 0.65rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: rgba(241, 245, 249, 0.92);
+}
+
+.artly-bc-close-tagline {
+    margin: 0.85rem 0 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #bae6fd;
+}
+
+.artly-bc-close-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.artly-bc-close-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 48px;
+    padding: 0 1.55rem;
+    border-radius: 9999px;
+    border: none;
+    background: #ffffff;
+    color: var(--artly-primary, #0b4da2);
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 12px 26px -10px rgba(7, 38, 82, 0.5);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.artly-bc-close-btn-primary:hover {
+    transform: translateY(-2px);
+    background: #f0f9ff;
+}
+
+.artly-bc-close-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 48px;
+    padding: 0 1.35rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.artly-bc-close-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    transform: translateY(-2px);
 }

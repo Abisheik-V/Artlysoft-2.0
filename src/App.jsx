@@ -159,7 +159,8 @@ function App() {
             </Routes>
           </Suspense>
           {!pathname.startsWith("/services/") &&
-            pathname !== "/careers/open-positions" && (
+            pathname !== "/careers/open-positions" &&
+            pathname !== "/contact/business-contact" && (
               <CtaSection key={`cta-${pathname}`} />
             )}
         </div>
