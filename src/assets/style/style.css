@@ -384,25 +384,25 @@
     height: 36px;
     padding: 0 1.15rem;
     border-radius: 9999px;
-    border: 1px solid rgba(58, 54, 56, 0.7);
-    background: linear-gradient(180deg, #312d2f 0%, #1d1a1b 52%, #110f10 100%);
+    border: 1px solid rgba(11, 77, 162, 0.85);
+    background: linear-gradient(180deg, #1261c4 0%, var(--artly-primary, #0b4da2) 55%, #083a7c 100%);
     color: #ffffff;
     font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
     box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
-        inset 0 -1px 1px rgba(0, 0, 0, 0.45),
-        0 8px 20px -8px rgba(18, 16, 17, 0.45);
+        inset 0 -1px 1px rgba(7, 38, 82, 0.45),
+        0 8px 20px -8px rgba(11, 77, 162, 0.48);
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .artly-contact-btn:hover {
     color: #ffffff;
     transform: translateY(-1px);
-    background: linear-gradient(180deg, #3a3538 0%, #242022 52%, #161314 100%);
+    background: linear-gradient(180deg, #166dd8 0%, #0d57b6 55%, #093d82 100%);
     box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
-        0 12px 24px -8px rgba(18, 16, 17, 0.52);
+        0 12px 24px -8px rgba(11, 77, 162, 0.58);
 }
 
 .artly-contact-btn:active {
