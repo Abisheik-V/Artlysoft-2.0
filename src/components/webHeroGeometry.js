@@ -1,6 +1,6 @@
 export const ARTBOARD = 1000;
-export const ISO_X = 0.866;
-export const ISO_Y = 0.5;
+const ISO_X = 0.866;
+const ISO_Y = 0.5;
 export const CX = 500;
 export const CY = 500;
 export const RING_FLATTEN = 0.57;
@@ -72,20 +72,20 @@ export const PLATE_SLABS = [
 export const AI_PLATE = 2;
 export const SKIRT = [0, 4, 0, 10, 10];
 
-export const TARGET_TOPS = PLATE_SLABS.map(
+const TARGET_TOPS = PLATE_SLABS.map(
     (_, i) =>
         EXPLODE.topPlateY +
         (PLATE_SLABS.length - 1 - i) * EXPLODE.gap -
         (i === AI_PLATE ? EXPLODE.aiLift : 0)
 );
 
-export const TRAVEL = PLATE_SLABS.map((slab, i) => TARGET_TOPS[i] - slab.top);
+const TRAVEL = PLATE_SLABS.map((slab, i) => TARGET_TOPS[i] - slab.top);
 
 export function clamp01(v) {
     return Math.min(1, Math.max(0, v));
 }
 
-export function round2(n) {
+function round2(n) {
     return Math.round(n * 100) / 100;
 }
 

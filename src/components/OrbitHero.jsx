@@ -101,7 +101,7 @@ export default function OrbitHero({
 
         const observer = new IntersectionObserver(
             ([entry]) => setVisible(entry.isIntersecting),
-            { threshold: 0.01 }
+            { threshold: 0 }
         );
         if (interaction.current) observer.observe(interaction.current);
 
@@ -128,10 +128,13 @@ export default function OrbitHero({
 
     const release = (id) => {
         if (drag.current?.id !== id) return;
+        const wasDragging = drag.current.engaged;
         drag.current = null;
-        motionRef.current.dragging = false;
-        motionRef.current.lastInteraction = motionRef.current.time;
-        setDragging(false);
+        if (wasDragging) {
+            motionRef.current.dragging = false;
+            motionRef.current.lastInteraction = motionRef.current.time;
+            setDragging(false);
+        }
     };
 
     const nudge = (direction) => {
@@ -176,24 +179,68 @@ export default function OrbitHero({
                             aria-label="Rotate the planet"
                             aria-describedby="planet-instructions"
                             onPointerDown={(event) => {
-                                if (!event.isPrimary || event.button !== 0) return;
-                                event.currentTarget.setPointerCapture(event.pointerId);
+                                if (!event.isPrimary) return;
+                                const isTouch = event.pointerType === "touch";
+                                if (!isTouch && event.button !== 0) return;
+
                                 drag.current = {
                                     id: event.pointerId,
+                                    startX: event.clientX,
+                                    startY: event.clientY,
                                     x: event.clientX,
                                     y: event.clientY,
+                                    isTouch,
+                                    engaged: !isTouch,
                                 };
-                                const m = motionRef.current;
-                                m.dragTarget = m.planetAngle;
-                                m.pitchTarget = m.pitchAngle;
-                                m.dragging = true;
-                                m.lastInteraction = m.time;
-                                setDragging(true);
+
+                                if (!isTouch) {
+                                    event.currentTarget.setPointerCapture(event.pointerId);
+                                    const m = motionRef.current;
+                                    m.dragTarget = m.planetAngle;
+                                    m.pitchTarget = m.pitchAngle;
+                                    m.dragging = true;
+                                    m.lastInteraction = m.time;
+                                    setDragging(true);
+                                }
                             }}
                             onPointerMove={(event) => {
-                                if (drag.current?.id !== event.pointerId) return;
-                                const dx = event.clientX - drag.current.x;
-                                const dy = event.clientY - drag.current.y;
+                                const state = drag.current;
+                                if (!state || state.id !== event.pointerId) return;
+
+                                if (!state.engaged) {
+                                    const totalDx = event.clientX - state.startX;
+                                    const totalDy = event.clientY - state.startY;
+                                    if (
+                                        Math.abs(totalDy) > Math.abs(totalDx) &&
+                                        Math.abs(totalDy) > 6
+                                    ) {
+                                        drag.current = null;
+                                        return;
+                                    }
+                                    if (
+                                        Math.abs(totalDx) > Math.abs(totalDy) &&
+                                        Math.abs(totalDx) > 6
+                                    ) {
+                                        state.engaged = true;
+                                        state.x = event.clientX;
+                                        state.y = event.clientY;
+                                        const m = motionRef.current;
+                                        m.dragTarget = m.planetAngle;
+                                        m.pitchTarget = m.pitchAngle;
+                                        m.dragging = true;
+                                        m.lastInteraction = m.time;
+                                        setDragging(true);
+                                        try {
+                                            event.currentTarget.setPointerCapture(event.pointerId);
+                                        } catch {
+                                            // Pointer capture may not be supported for passive touch
+                                        }
+                                    }
+                                    return;
+                                }
+
+                                const dx = event.clientX - state.x;
+                                const dy = event.clientY - state.y;
                                 const sensitivity = 5 / Math.max(360, event.currentTarget.clientWidth);
                                 const m = motionRef.current;
                                 m.dragTarget = Math.max(
@@ -207,8 +254,8 @@ export default function OrbitHero({
                                         m.pitchTarget + dy * sensitivity * 0.7
                                     )
                                 );
-                                drag.current.x = event.clientX;
-                                drag.current.y = event.clientY;
+                                state.x = event.clientX;
+                                state.y = event.clientY;
                                 m.lastInteraction = m.time;
                             }}
                             onPointerUp={(event) => release(event.pointerId)}

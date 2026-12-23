@@ -14,7 +14,7 @@ export function createMotion() {
         direction: 1,
         time: 0,
         dragging: false,
-        lastInteraction: 0,
+        lastInteraction: -4,
         pitchAngle: 0,
         pitchVelocity: 0,
         pitchTarget: 0,

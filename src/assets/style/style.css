@@ -288,7 +288,7 @@
 }
 
 .artly-dropdown-grid.cols-1 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 .artly-dropdown-grid.cols-2 {
@@ -1186,7 +1186,7 @@
     width: 100%;
     position: relative;
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y;
     user-select: none;
     outline: none;
 }
@@ -1431,11 +1431,11 @@
 
     .orbit-delivery .visual-column {
         position: relative;
-        width: 134%;
+        width: 130%;
         right: auto;
-        left: -17%;
-        height: clamp(420px, 108vw, 620px);
-        margin-top: -12px;
+        left: -15%;
+        height: clamp(320px, 88vw, 480px);
+        margin-top: -8px;
     }
 
     .orbit-delivery .cloud-bank {
@@ -1558,7 +1558,7 @@
 .artly-hover-grid {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 2rem 0;
 }
 
@@ -4095,7 +4095,7 @@
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
     font-size: 13px;
 }
@@ -4531,7 +4531,7 @@
     }
 
     .artly-web-benchmarks-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -9667,7 +9667,7 @@
 /* 2. Open Positions Section */
 .artly-cop-section {
     width: 100%;
-    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4.5vw, 5%);
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 4.5vw, 5%);
     scroll-margin-top: 84px;
 }
 
@@ -9986,9 +9986,11 @@
 .artly-cop-apply-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    height: 42px;
-    padding: 0 1.25rem;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 0.5rem 1.25rem;
     border-radius: 9999px;
     border: 1px solid rgba(11, 77, 162, 0.28);
     background: rgba(255, 255, 255, 0.92);
@@ -10033,7 +10035,7 @@
 /* 3. Why Join Artlysoft */
 .artly-cwhy-section {
     width: 100%;
-    padding: 1rem clamp(1.5rem, 4.5vw, 5%) clamp(2.5rem, 5vw, 4rem);
+    padding: 1rem clamp(1rem, 4.5vw, 5%) clamp(2.5rem, 5vw, 4rem);
 }
 
 .artly-cwhy-card {
@@ -10159,7 +10161,7 @@
 /* 4. Our Culture (A Place to Belong) */
 .artly-ccult-section {
     width: 100%;
-    padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1.5rem, 4.5vw, 5%);
+    padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1rem, 4.5vw, 5%);
     scroll-margin-top: 84px;
 }
 
@@ -10302,7 +10304,7 @@
 /* 5. Apply via Email Form */
 .artly-capply-section {
     width: 100%;
-    padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.5rem, 4.5vw, 5%) 1.5rem;
+    padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1rem, 4.5vw, 5%) 1.5rem;
     scroll-margin-top: 84px;
 }
 
@@ -10517,17 +10519,26 @@
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    height: 48px;
-    padding: 0 1.6rem;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.72rem 1.45rem;
     border-radius: 9999px;
     border: none;
     background: linear-gradient(135deg, #0b4da2, #0284c7);
     color: #ffffff;
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
     cursor: pointer;
     box-shadow: 0 14px 28px -12px rgba(11, 77, 162, 0.52);
     transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.artly-capply-submit-primary svg,
+.artly-capply-submit-secondary svg {
+    flex-shrink: 0;
 }
 
 .artly-capply-submit-primary:hover {
@@ -10540,14 +10551,18 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    height: 48px;
-    padding: 0 1.35rem;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.72rem 1.35rem;
     border-radius: 9999px;
     border: 1px solid rgba(11, 77, 162, 0.25);
     background: #ffffff;
     color: var(--artly-primary, #0b4da2);
     font-size: 0.9rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
     cursor: pointer;
     transition: background-color 0.18s ease, border-color 0.18s ease;
 }
@@ -10580,7 +10595,7 @@
 /* 6. Bottom Gradient Banner */
 .artly-cnext-section {
     width: 100%;
-    padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.5rem, 4.5vw, 5%) clamp(3.5rem, 6vw, 5.25rem);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1rem, 4.5vw, 5%) clamp(3.5rem, 6vw, 5.25rem);
 }
 
 .artly-cnext-card {
@@ -10654,19 +10669,27 @@
     z-index: 1;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.55rem;
-    height: 48px;
-    padding: 0 1.6rem;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.78rem 1.45rem;
     border-radius: 9999px;
     border: none;
     background: #ffffff;
     color: var(--artly-primary, #0b4da2);
     font-size: 0.93rem;
     font-weight: 600;
-    white-space: nowrap;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
     cursor: pointer;
     box-shadow: 0 12px 26px -10px rgba(7, 38, 82, 0.5);
     transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.artly-cnext-btn svg {
+    flex-shrink: 0;
 }
 
 .artly-cnext-btn:hover {
@@ -12022,22 +12045,26 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    flex-shrink: 0;
+    max-width: 100%;
 }
 
 .artly-bc-close-btn-primary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.55rem;
-    height: 48px;
-    padding: 0 1.55rem;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.78rem 1.45rem;
     border-radius: 9999px;
     border: none;
     background: #ffffff;
     color: var(--artly-primary, #0b4da2);
     font-size: 0.92rem;
     font-weight: 600;
-    white-space: nowrap;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
     cursor: pointer;
     box-shadow: 0 12px 26px -10px rgba(7, 38, 82, 0.5);
     transition: transform 0.2s ease, background-color 0.2s ease;
@@ -12051,19 +12078,28 @@
 .artly-bc-close-btn-secondary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    height: 48px;
-    padding: 0 1.35rem;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.78rem 1.35rem;
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.45);
     background: rgba(255, 255, 255, 0.12);
     color: #ffffff;
     font-size: 0.9rem;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: normal;
     backdrop-filter: blur(8px);
     transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.artly-bc-close-btn-primary svg,
+.artly-bc-close-btn-secondary svg {
+    flex-shrink: 0;
 }
 
 .artly-bc-close-btn-secondary:hover {

@@ -96,7 +96,7 @@ function ParallaxText({ items, text, baseVelocity = 2, className = "" }) {
         <m.div className={`artly-vscroll-track ${className}`} style={{ x }}>
           {Array.from({ length: repetitions }).map((_, i) => (
             <span
-              key={i}
+              key={`${trackKey}-rep-${i}`}
               ref={i === 0 ? textRef : null}
               aria-hidden={i > 0 ? "true" : undefined}
               className="artly-vscroll-chunk"
