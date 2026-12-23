@@ -12071,3 +12071,595 @@
     color: #ffffff;
     transform: translateY(-2px);
 }
+
+
+/* ==========================================================================
+   Animated Shader Hero (.artly-ashero-*) & Our Journey (.artly-jrn-*)
+   ========================================================================== */
+.artly-jrn-main {
+    width: 100%;
+    position: relative;
+    overflow-x: clip;
+}
+
+.artly-ashero-wrap {
+    width: 100%;
+    padding: 0;
+}
+
+.artly-ashero-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 0;
+    min-height: calc(100svh - 64px);
+    padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 4.5vw, 5%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 20% 20%, #0b4da2 0%, #051330 68%);
+    box-shadow: 0 24px 54px -24px rgba(11, 77, 162, 0.48);
+}
+
+.artly-ashero-card.is-universal {
+    background: transparent;
+    box-shadow: none;
+}
+
+.artly-ashero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+.artly-ashero-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 82% 78% at 50% 48%,
+        rgba(5, 19, 48, 0.25) 0%,
+        rgba(5, 19, 48, 0.58) 100%
+    );
+}
+
+.artly-ashero-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image: radial-gradient(#ffffff 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 100%);
+}
+
+.artly-ashero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 50rem;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.artly-ashero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    padding: 0.42rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(186, 230, 253, 0.34);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #e0f2fe;
+    font-size: clamp(0.7rem, 2.3vw, 0.78rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.artly-ashero-card.is-universal .artly-ashero-badge {
+    border-color: rgba(11, 77, 162, 0.2);
+    background: rgba(255, 255, 255, 0.76);
+    color: var(--artly-primary, #0b4da2);
+    box-shadow: 0 8px 20px -12px rgba(11, 77, 162, 0.25);
+}
+
+.artly-ashero-badge-icon {
+    color: #7dd3fc;
+    flex-shrink: 0;
+}
+
+.artly-ashero-card.is-universal .artly-ashero-badge-icon {
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-main-content .artly-ashero-title {
+    margin: 1.35rem 0 0;
+    font-size: clamp(2.15rem, 6.8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.038em;
+    color: #ffffff;
+}
+
+.artly-ashero-line1 {
+    display: block;
+    color: #ffffff;
+}
+
+.artly-ashero-card.is-universal .artly-ashero-line1 {
+    color: #09090b;
+}
+
+.artly-ashero-line2 {
+    display: block;
+    margin-top: 0.08em;
+    font-family: "Orbit Libre Caslon", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(120deg, #ffffff 10%, #bae6fd 52%, #38bdf8 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.artly-ashero-card.is-universal .artly-ashero-line2 {
+    background: linear-gradient(120deg, #072652 0%, var(--artly-primary, #0b4da2) 55%, #0284c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.artly-ashero-subtitle {
+    margin: 1.25rem auto 0;
+    max-width: 40rem;
+    font-size: clamp(0.97rem, 0.92rem + 0.25vw, 1.12rem);
+    line-height: 1.65;
+    color: rgba(241, 245, 249, 0.9);
+}
+
+.artly-ashero-card.is-universal .artly-ashero-subtitle {
+    color: #475569;
+}
+
+.artly-ashero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.artly-ashero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.78rem 1.55rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: #ffffff;
+    color: var(--artly-primary, #0b4da2);
+    font-size: 0.93rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 14px 30px -10px rgba(4, 18, 43, 0.65);
+    transition: transform 0.2s ease, background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.artly-ashero-card.is-universal .artly-ashero-btn-primary {
+    border-color: rgba(11, 77, 162, 0.85);
+    background: linear-gradient(135deg, var(--artly-primary, #0b4da2), #0284c7);
+    color: #ffffff;
+    box-shadow: 0 14px 28px -10px rgba(11, 77, 162, 0.48);
+}
+
+.artly-ashero-btn-primary:hover {
+    transform: translateY(-2px);
+    background: #f0f9ff;
+    box-shadow: 0 18px 34px -10px rgba(4, 18, 43, 0.75);
+}
+
+.artly-ashero-card.is-universal .artly-ashero-btn-primary:hover {
+    background: linear-gradient(135deg, #093d82, #0369a1);
+    color: #ffffff;
+    box-shadow: 0 18px 32px -10px rgba(11, 77, 162, 0.56);
+}
+
+.artly-ashero-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 0.78rem 1.45rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 0.93rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.artly-ashero-card.is-universal .artly-ashero-btn-secondary {
+    border-color: rgba(11, 77, 162, 0.22);
+    background: rgba(255, 255, 255, 0.76);
+    color: #09090b;
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.16);
+}
+
+.artly-ashero-btn-secondary:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+}
+
+.artly-ashero-card.is-universal .artly-ashero-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: var(--artly-primary, #0b4da2);
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-ashero-extra {
+    width: 100%;
+}
+
+.artly-jrn-chapter-pills {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.artly-jrn-chapter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 1.05rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(11, 77, 162, 0.2);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    color: var(--artly-primary, #0b4da2);
+    font-family: var(--mono, ui-monospace, Consolas, monospace);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -14px rgba(11, 77, 162, 0.35);
+    transition: transform 0.18s ease, background-color 0.18s ease,
+        color 0.18s ease, border-color 0.18s ease;
+}
+
+.artly-jrn-chapter-pill.is-dark {
+    border-color: rgba(186, 230, 253, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #e0f2fe;
+    box-shadow: none;
+}
+
+.artly-jrn-chapter-pill:hover,
+.artly-jrn-chapter-pill.is-dark:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.94);
+    border-color: #ffffff;
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-jrn-timeline-section {
+    width: 100%;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4.5vw, 5%) clamp(3.5rem, 7vw, 6rem);
+    scroll-margin-top: 84px;
+}
+
+.artly-jrn-timeline-inner {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+/* ScrollTimeline Core */
+.artly-stimeline-root {
+    position: relative;
+    width: 100%;
+}
+
+.artly-stimeline-rail {
+    position: absolute;
+    top: 1.6rem;
+    bottom: 2.25rem;
+    left: 17px;
+    width: 3px;
+    pointer-events: none;
+}
+
+@media (min-width: 860px) {
+    .artly-stimeline-rail {
+        left: 214px;
+    }
+}
+
+.artly-stimeline-rail-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: rgba(11, 77, 162, 0.14);
+}
+
+.artly-stimeline-rail-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    border-radius: 9999px;
+    transform-origin: top center;
+    background: linear-gradient(180deg, #0ea5e9 0%, var(--artly-primary, #0b4da2) 65%, #072652 100%);
+    box-shadow: 0 0 12px rgba(14, 165, 233, 0.45);
+}
+
+.artly-stimeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.artly-stimeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 3rem;
+    scroll-margin-top: 100px;
+}
+
+@media (min-width: 860px) {
+    .artly-stimeline-item {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 3.5rem;
+        padding-left: 0;
+        align-items: start;
+    }
+}
+
+/* Spine Node */
+.artly-stimeline-node-wrap {
+    position: absolute;
+    left: 1px;
+    top: 1.15rem;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+@media (min-width: 860px) {
+    .artly-stimeline-node-wrap {
+        left: 198px;
+        top: 1.35rem;
+    }
+}
+
+.artly-stimeline-node-halo {
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    background: rgba(14, 165, 233, 0.18);
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.artly-stimeline-item.is-reached .artly-stimeline-node-halo {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.artly-stimeline-node-dot {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border: 2px solid rgba(11, 77, 162, 0.25);
+    background: #ffffff;
+    color: var(--artly-primary, #0b4da2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.25);
+    transition: background-color 0.3s ease, border-color 0.3s ease,
+        color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.artly-stimeline-item.is-reached .artly-stimeline-node-dot {
+    background: linear-gradient(135deg, #0b4da2, #0284c7);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: scale(1.06);
+    box-shadow: 0 10px 24px -6px rgba(11, 77, 162, 0.55);
+}
+
+/* Date Column (Desktop) */
+.artly-stimeline-date-col {
+    display: none;
+}
+
+@media (min-width: 860px) {
+    .artly-stimeline-date-col {
+        display: block;
+        text-align: right;
+        padding-top: 1.15rem;
+    }
+
+    .artly-stimeline-date-sticky {
+        position: sticky;
+        top: 108px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.4rem;
+    }
+}
+
+.artly-stimeline-date-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 1.05rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(11, 77, 162, 0.18);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    font-family: var(--mono, ui-monospace, Consolas, monospace);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #09090b;
+    transition: background-color 0.25s ease, color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.artly-stimeline-item.is-reached .artly-stimeline-date-pill {
+    background: rgba(11, 77, 162, 0.1);
+    border-color: rgba(11, 77, 162, 0.35);
+    color: var(--artly-primary, #0b4da2);
+}
+
+.artly-stimeline-date-kicker {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Milestone Card */
+.artly-stimeline-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    padding: clamp(1.35rem, 3.2vw, 2.25rem);
+    border-radius: 1.4rem;
+    border: 1px solid rgba(11, 77, 162, 0.14);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 44px -26px rgba(15, 23, 42, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    text-align: left;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.artly-stimeline-item.is-reached .artly-stimeline-card {
+    border-color: rgba(11, 77, 162, 0.28);
+    box-shadow: 0 24px 52px -26px rgba(11, 77, 162, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.artly-stimeline-card:hover {
+    transform: translateY(-2px);
+}
+
+.artly-stimeline-card-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--artly-primary, #0b4da2), #0ea5e9);
+    opacity: 0.22;
+    transition: opacity 0.3s ease;
+}
+
+.artly-stimeline-item.is-reached .artly-stimeline-card-bar {
+    opacity: 1;
+}
+
+.artly-stimeline-card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.artly-stimeline-mobile-date {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 0.26rem 0.78rem;
+    border-radius: 9999px;
+    background: rgba(11, 77, 162, 0.09);
+    border: 1px solid rgba(11, 77, 162, 0.18);
+    font-family: var(--mono, ui-monospace, Consolas, monospace);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--artly-primary, #0b4da2);
+}
+
+@media (min-width: 860px) {
+    .artly-stimeline-mobile-date {
+        display: none;
+    }
+}
+
+.artly-main-content .artly-stimeline-card-title {
+    margin: 0;
+    font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #09090b;
+}
+
+.artly-stimeline-card-desc {
+    margin: 0.85rem 0 0;
+    font-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.02rem);
+    line-height: 1.68;
+    color: #475569;
+}
+
+.artly-stimeline-points {
+    list-style: none;
+    margin: 1.35rem 0 0;
+    padding: 1.15rem 0 0;
+    border-top: 1px solid rgba(226, 232, 240, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.artly-stimeline-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #1e293b;
+}
+
+.artly-stimeline-point-icon {
+    color: var(--artly-primary, #0b4da2);
+    flex-shrink: 0;
+    margin-top: 3px;
+}

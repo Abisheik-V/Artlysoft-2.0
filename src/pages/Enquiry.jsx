@@ -65,7 +65,7 @@ const CONTACT_CHANNELS = [
   {
     id: "presence",
     label: "Our Presence",
-    value: "Bengaluru and Tamil Nadu, India",
+    value: "Karnataka and Tamil Nadu",
     targetId: "enquiry-map",
     Icon: MapPin,
   },
@@ -518,7 +518,7 @@ export default function Enquiry() {
             <div>
               <span className="artly-enq-map-eyebrow">OUR PRESENCE</span>
               <h2 id="enquiry-map-heading" className="artly-enq-map-title">
-                Artlysoft Private Limited — Bengaluru &amp; Tamil Nadu, India
+                Artlysoft Private Limited &mdash; Karnataka and Tamil Nadu
               </h2>
             </div>
 

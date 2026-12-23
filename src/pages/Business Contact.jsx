@@ -405,7 +405,7 @@ export default function BusinessContact() {
                 <div className="artly-bc-contact-copy">
                   <span className="artly-bc-contact-label">Locations</span>
                   <strong className="artly-bc-contact-value">
-                    Bengaluru and Tamil Nadu, India.
+                    Karnataka and Tamil Nadu.
                   </strong>
                 </div>
               </div>
