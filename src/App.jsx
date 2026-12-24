@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Preloader from "./components/Preloader";
 import Footer from "./components/Footer";
+import CookieConsent from "./components/CookieConsent";
 import ShaderBackground from "./components/ShaderBackground";
 import CtaSection from "./components/CtaSection";
 import Home from "./pages/Home";
@@ -177,6 +178,7 @@ function App() {
         </div>
       </div>
       <Footer key={`footer-${pathname}`} />
+      <CookieConsent />
     </>
   );
 }

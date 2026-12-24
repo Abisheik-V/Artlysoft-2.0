@@ -178,6 +178,15 @@ export function Footer() {
             <Link to="/terms-and-conditions" className="artly-footer-legal-link">
               Terms &amp; Conditions
             </Link>
+            <button
+              type="button"
+              className="artly-footer-legal-link artly-footer-legal-btn"
+              onClick={() =>
+                window.dispatchEvent(new Event("artly:open-cookie-settings"))
+              }
+            >
+              Cookie Settings
+            </button>
           </div>
         </div>
 
