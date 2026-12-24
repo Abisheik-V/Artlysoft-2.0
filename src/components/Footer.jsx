@@ -34,15 +34,6 @@ function YouTubeIcon() {
   );
 }
 
-function StatusDot({ pulse = true }) {
-  return (
-    <span aria-hidden="true" className="artly-status-dot-wrap">
-      {pulse && <span className="artly-status-dot-halo" />}
-      <span className="artly-status-dot" />
-    </span>
-  );
-}
-
 const FOOTER_COLUMNS = [
   {
     title: "Services",
@@ -179,15 +170,22 @@ export function Footer() {
           </nav>
         </div>
 
+        <div className="artly-footer-legal-row">
+          <div className="artly-footer-legal">
+            <Link to="/privacy-policy" className="artly-footer-legal-link">
+              Privacy Policy
+            </Link>
+            <Link to="/terms-and-conditions" className="artly-footer-legal-link">
+              Terms &amp; Conditions
+            </Link>
+          </div>
+        </div>
+
         <div className="artly-footer-bottom">
           <div className="artly-footer-meta">
             <span>
               &copy; {CURRENT_YEAR} Artlysoft. All rights reserved.
             </span>
-            <Link to="/contact/enquiry" className="artly-footer-status">
-              <StatusDot />
-              <span>All systems operational</span>
-            </Link>
           </div>
 
           <div className="artly-footer-socials">

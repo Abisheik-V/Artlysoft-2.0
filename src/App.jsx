@@ -26,6 +26,8 @@ const Partnerships = lazy(() => import("./pages/Partnerships"));
 const OpenPositions = lazy(() => import("./pages/Open Positions"));
 const Enquiry = lazy(() => import("./pages/Enquiry"));
 const BusinessContact = lazy(() => import("./pages/Business Contact"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 
 function App() {
   const { pathname } = useLocation();
@@ -154,13 +156,21 @@ function App() {
                 element={<BusinessContact />}
               />
 
+              {/* Legal */}
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-and-conditions" element={<TermsOfService />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+
               {/* Fallback */}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
           {!pathname.startsWith("/services/") &&
             pathname !== "/careers/open-positions" &&
-            pathname !== "/contact/business-contact" && (
+            pathname !== "/contact/business-contact" &&
+            pathname !== "/privacy-policy" &&
+            pathname !== "/terms-and-conditions" &&
+            pathname !== "/terms-of-service" && (
               <CtaSection key={`cta-${pathname}`} />
             )}
         </div>
