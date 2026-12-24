@@ -1,14 +1,40 @@
-import { useEffect, useRef, lazy, Suspense } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import AOS from "aos";
 import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Preloader from "./components/Preloader";
 import Footer from "./components/Footer";
 import CookieConsent from "./components/CookieConsent";
+import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import ShaderBackground from "./components/ShaderBackground";
 import CtaSection from "./components/CtaSection";
 import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+
+const KNOWN_ROUTES = new Set([
+  "/",
+  "/about/company",
+  "/about/leadership",
+  "/about/our-journey",
+  "/services/web",
+  "/services/mobile",
+  "/services/ai",
+  "/services/devops",
+  "/services/cloud",
+  "/services/it-consulting",
+  "/solutions/enterprise-software",
+  "/solutions/saas",
+  "/solutions/automations",
+  "/products/talentos",
+  "/partnerships",
+  "/careers/open-positions",
+  "/contact/enquiry",
+  "/contact/business-contact",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/terms-of-service",
+]);
 
 const Company = lazy(() => import("./pages/Company"));
 const Leadership = lazy(() => import("./pages/Leadership"));
@@ -34,6 +60,28 @@ function App() {
   const { pathname } = useLocation();
   const lenisRef = useRef(null);
   const mainContentRef = useRef(null);
+  const [isOnline, setIsOnline] = useState(() =>
+    typeof navigator !== "undefined" ? navigator.onLine : true
+  );
+  const [retryKey, setRetryKey] = useState(0);
+
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOnline(true);
+      setRetryKey((prev) => prev + 1);
+    };
+    const handleOffline = () => {
+      setIsOnline(false);
+    };
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
 
   useEffect(() => {
     AOS.init({
@@ -116,57 +164,85 @@ function App() {
           <ShaderBackground />
         </div>
         <div ref={mainContentRef} className="artly-main-content">
-          <Suspense fallback={<div className="artly-route-fallback" />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
+          {!isOnline ? (
+            <NotFound
+              mode="offline"
+              onRetry={() => {
+                setIsOnline(
+                  typeof navigator !== "undefined" ? navigator.onLine : true
+                );
+                setRetryKey((prev) => prev + 1);
+              }}
+            />
+          ) : (
+            <RouteErrorBoundary key={`${retryKey}-${pathname}`}>
+              <Suspense fallback={<div className="artly-route-fallback" />}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
 
-              {/* About Us */}
-              <Route path="/about/company" element={<Company />} />
-              <Route path="/about/leadership" element={<Leadership />} />
-              <Route path="/about/our-journey" element={<OurJourney />} />
+                  {/* About Us */}
+                  <Route path="/about/company" element={<Company />} />
+                  <Route path="/about/leadership" element={<Leadership />} />
+                  <Route path="/about/our-journey" element={<OurJourney />} />
 
-              {/* Services */}
-              <Route path="/services/web" element={<Web />} />
-              <Route path="/services/mobile" element={<Mobile />} />
-              <Route path="/services/ai" element={<Ai />} />
-              <Route path="/services/devops" element={<DevOps />} />
-              <Route path="/services/cloud" element={<Cloud />} />
-              <Route path="/services/it-consulting" element={<ITConsulting />} />
+                  {/* Services */}
+                  <Route path="/services/web" element={<Web />} />
+                  <Route path="/services/mobile" element={<Mobile />} />
+                  <Route path="/services/ai" element={<Ai />} />
+                  <Route path="/services/devops" element={<DevOps />} />
+                  <Route path="/services/cloud" element={<Cloud />} />
+                  <Route
+                    path="/services/it-consulting"
+                    element={<ITConsulting />}
+                  />
 
-              {/* Solutions */}
-              <Route
-                path="/solutions/enterprise-software"
-                element={<EnterpriseSoftware />}
-              />
-              <Route path="/solutions/saas" element={<SaaS />} />
-              <Route path="/solutions/automations" element={<Automations />} />
+                  {/* Solutions */}
+                  <Route
+                    path="/solutions/enterprise-software"
+                    element={<EnterpriseSoftware />}
+                  />
+                  <Route path="/solutions/saas" element={<SaaS />} />
+                  <Route path="/solutions/automations" element={<Automations />} />
 
-              {/* Products */}
-              <Route path="/products/talentos" element={<TalentOs />} />
+                  {/* Products */}
+                  <Route path="/products/talentos" element={<TalentOs />} />
 
-              {/* Partnerships */}
-              <Route path="/partnerships" element={<Partnerships />} />
+                  {/* Partnerships */}
+                  <Route path="/partnerships" element={<Partnerships />} />
 
-              {/* Careers */}
-              <Route path="/careers/open-positions" element={<OpenPositions />} />
+                  {/* Careers */}
+                  <Route
+                    path="/careers/open-positions"
+                    element={<OpenPositions />}
+                  />
 
-              {/* Contact Us */}
-              <Route path="/contact/enquiry" element={<Enquiry />} />
-              <Route
-                path="/contact/business-contact"
-                element={<BusinessContact />}
-              />
+                  {/* Contact Us */}
+                  <Route path="/contact/enquiry" element={<Enquiry />} />
+                  <Route
+                    path="/contact/business-contact"
+                    element={<BusinessContact />}
+                  />
 
-              {/* Legal */}
-              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-              <Route path="/terms-and-conditions" element={<TermsOfService />} />
-              <Route path="/terms-of-service" element={<TermsOfService />} />
+                  {/* Legal */}
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route
+                    path="/terms-and-conditions"
+                    element={<TermsOfService />}
+                  />
+                  <Route
+                    path="/terms-of-service"
+                    element={<TermsOfService />}
+                  />
 
-              {/* Fallback */}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-          {!pathname.startsWith("/services/") &&
+                  {/* Fallback 404 */}
+                  <Route path="*" element={<NotFound mode="not-found" />} />
+                </Routes>
+              </Suspense>
+            </RouteErrorBoundary>
+          )}
+          {isOnline &&
+            KNOWN_ROUTES.has(pathname) &&
+            !pathname.startsWith("/services/") &&
             pathname !== "/about/company" &&
             pathname !== "/careers/open-positions" &&
             pathname !== "/contact/business-contact" &&
