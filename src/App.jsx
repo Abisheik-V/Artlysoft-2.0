@@ -166,6 +166,7 @@ function App() {
             </Routes>
           </Suspense>
           {!pathname.startsWith("/services/") &&
+            pathname !== "/about/company" &&
             pathname !== "/careers/open-positions" &&
             pathname !== "/contact/business-contact" &&
             pathname !== "/privacy-policy" &&
